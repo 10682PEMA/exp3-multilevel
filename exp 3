@@ -1,0 +1,86 @@
+class Person {
+
+    protected String name;
+
+    protected int age;
+
+ 
+
+    public Person(String name, int age) {
+
+        this.name = name;
+
+        this.age = age;
+
+    }
+
+    public void showPerson() {
+
+        System.out.printf("Name: %s, Age: %d%n", name, age);
+
+    }
+
+}
+
+ 
+
+class Student extends Person {
+
+    protected int roll;
+
+    public Student(String name, int age, int roll) {
+
+        super(name, age);
+
+        this.roll = roll;
+
+    }
+
+    public void showStudent() {
+
+        showPerson();
+
+        System.out.println("Roll: " + roll);
+
+    }
+
+}
+
+ 
+
+class Result extends Student {
+
+    private double marks;
+
+    public Result(String name, int age, int roll, double marks) {
+
+        super(name, age, roll);
+
+        this.marks = marks;
+
+    }
+
+    public void showResult() {
+
+        showStudent();
+
+        System.out.println("Marks: " + marks);
+
+    }
+
+}
+
+ 
+
+public class MultilevelInheritanceDemo {
+
+    public static void main(String[] args) {
+
+        Result r = new Result("Asha", 20, 101, 85.5);
+
+        r.showResult();
+
+    }
+
+}
+
